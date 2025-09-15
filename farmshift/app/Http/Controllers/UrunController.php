@@ -56,11 +56,6 @@ class UrunController extends Controller
         return redirect()->route('urunler')->with('success', 'Ürün başarıyla güncellendi.');
     }
 
-    public function destroy(Urun $urun)
-    {
-        $urun->delete();
-        return redirect()->route('urunler')->with('success', 'Ürün başarıyla silindi.');
-    }
     public function show($id)
     {
         $urun = Urun::with('kategori', 'yorumlar.kullanici')->findOrFail($id);
